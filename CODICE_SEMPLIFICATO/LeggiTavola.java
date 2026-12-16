@@ -109,11 +109,7 @@ public class LeggiTavola implements ParoleChiave
     else
       throw new IOException("Errore riga "+riga+": tipo di casella non valido: "+tipo);
 
-    Casella.Tipo t;
-    if (tipo.equals(PAROLA_AVANTI))         t = Casella.Tipo.AVANTI;
-    else if (tipo.equals(PAROLA_INDIETRO))  t = Casella.Tipo.INDIETRO;
-    else if (tipo.equals(PAROLA_RITIRA))    t = Casella.Tipo.RITIRA;
-    else                                     t = Casella.Tipo.RADDOPPIA;
-    return new Casella(indice, t, argomento);
+    // il tipo e' valido: la factory lo mappa al Casella.Tipo corrispondente
+    return Casella.creaDaParola(indice, tipo, argomento);
   }
 }
