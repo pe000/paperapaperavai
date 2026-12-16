@@ -11,7 +11,7 @@ Questa cartella contiene:
   modifica: in `AnimazioneOca.java` la riga `new NOMEDELLACLASSE(...)`
   e' diventata `new GiocoOca(...)`, con un commento che lo segnala;
 - i file semplificati del motore: `Casella.java`, `Giocatore.java`,
-  `LeggiTavola.java`, `GiocoOca.java` e `ControlloCicli.java`.
+  `LeggiTavola.java`, `GiocoOca.java`.
 
 ## Cosa cambia rispetto a COMPITO FINITO
 
@@ -22,15 +22,28 @@ Questa cartella contiene:
   ritorna direttamente l'array delle caselle, al posto della classe
   interna `Terna` e dello scorrimento distruttivo
   `ancora()/quiIndice()/avanti()` di `LeggiOca`.
-- `ControlloCicli.java`: **classe separata** che rileva i cicli
-  infiniti (per esempio AVANTI 8 / INDIETRO 8 che si rimandano
-  indietro, o il rimbalzo dal traguardo su una casella gia' visitata).
-  Tiene l'insieme degli stati (casella, dado) gia' visti nel turno:
-  se uno si ripete, il turno si ferma. In `GiocoOca` non c'e' piu'
-  nessun anti-ciclo hard-coded, solo `controlloCicli.reset()` in
-  `tiraDado()` e `controlloCicli.registra(...)` in `effettoCasella()`.
 - `GiocoOca.java`: stessa interfaccia `MotoreOca` della consegna,
   con un unico metodo `controlla()` per gli indici.
+
+## Protezione opzionale dai cicli (un "di piu'", non essenziale)
+
+La consegna assume che la tavola sia ben fatta, cioe' senza cicli
+infiniti: il motore **funziona senza nessuna protezione** e non
+compila#c пальто anche se `ControlloCicli.java` viene eliminato.
+
+- `ProtezioneCicli.java`: interfaccia della strategia opzionale
+  (`reset()` e `registra(casella, dado)`).
+- `ControlloCicli.java`: implementazione concreta, tiene gli stati
+  (casella, dado) gia' visti nel turno e ferma il turno se uno si
+  ripete (per esempio AVANTI 8 / INDIETRO 8, o il rimbalzo dal
+  traguardo su una casella RADDOPPIA gia' visitata con lo stesso dado).
+
+Per attivarla basta una riga:
+
+```java
+GiocoOca g = new GiocoOca("oca19.txt", "Mario", "Luigi");
+g.setProtezioneCicli(new ControlloCicli()); // opzionale
+```
 
 ## Come si compila e si esegue
 
