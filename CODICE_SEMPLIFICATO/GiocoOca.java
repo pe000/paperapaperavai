@@ -111,8 +111,8 @@ public class GiocoOca implements MotoreOca
   /** @return vero se uno dei due giocatori e' sul traguardo */
   public boolean fineGioco()
   {
-    return giocatori[0].posizione() == traguardo()
-        || giocatori[1].posizione() == traguardo();
+    return casellaGiocatore(0) == traguardo()
+        || casellaGiocatore(1) == traguardo();
   }
 
   /** @return indice del giocatore sul traguardo, oppure -999 se
@@ -120,7 +120,7 @@ public class GiocoOca implements MotoreOca
   public int vincitore()
   {
     for (int i = 0; i < 2; i++)
-      if (giocatori[i].posizione() == traguardo())
+      if (casellaGiocatore(i) == traguardo())
         return i;
     return -999;
   }
