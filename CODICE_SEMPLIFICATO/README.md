@@ -2,14 +2,14 @@
 
 Versione semplificata e leggibile del progetto "gioco dell'oca".
 I file originali della consegna in `ESE_JAVA_2026/` e il codice
-gia' presente in `COMPITO FINITO/` **non sono stati modificati**.
+già presente in `COMPITO FINITO/` **non sono stati modificati**.
 
 Questa cartella contiene:
 
 - la **replica integrale di `ESE_JAVA_2026/`** (sorgenti java,
   javadoc html, css, tavole `.txt`, testo `.pdf`), con una sola
   modifica: in `AnimazioneOca.java` la riga `new NOMEDELLACLASSE(...)`
-  e' diventata `new GiocoOca(...)`, con un commento che lo segnala;
+  è diventata `new GiocoOca(...)`, con un commento che lo segnala;
 - i file semplificati del motore: `Casella.java`, `Giocatore.java`,
   `LeggiTavola.java` e `GiocoOca.java`.
 
@@ -23,7 +23,8 @@ Questa cartella contiene:
 - `LeggiTavola.java`: lettura del file in un solo metodo statico che
   ritorna direttamente l'array delle caselle, al posto della classe
   interna `Terna` e dello scorrimento distruttivo
-  `ancora()/quiIndice()/avanti()` di `LeggiOca`.
+  `ancora()/quiIndice()/avanti()` di `LeggiOca`. Ogni riga
+  malformata produce un errore con il numero di riga.
 - `GiocoOca.java`: stessa interfaccia `MotoreOca` della consegna,
   con un unico metodo `controlla()` per gli indici e un unico
   `traguardo()` per l'ultima casella. Come da consegna, si assume
