@@ -9,9 +9,11 @@ import java.io.IOException;
  * le caselle e i due giocatori; da quel momento i metodi
  * dell'interfaccia MotoreOca fanno avanzare il gioco.
  *
- * Il controllo dei cicli infiniti (caselle che si rimandano a
- * vicenda) NON e' hard-coded qui: e' demandato alla classe
- * ControlloCicli, usata in tiraDado() e effettoCasella().
+ * Il controllo dei cicli infiniti NON e' hard-coded qui e NON e'
+ * essenziale: la consegna assume che la tavola sia ben fatta e non
+ * presenti cicli. Chi vuole, puo' innestare una protezione opzionale
+ * (per esempio ControlloCicli) con setProtezioneCicli(...); senza
+ * quella chiamata il gioco funziona normalmente.
  */
 public class GiocoOca implements MotoreOca
 {
@@ -27,9 +29,15 @@ public class GiocoOca implements MotoreOca
   /** Valore dell'ultimo dado tirato. */
   private int ultimoDado;
 
-  /** Rilevatore di cicli: tiene traccia degli stati (casella, dado)
-   *  gia' visitati nel turno corrente. */
-  private final ControlloCicli controlloCicli = new ControlloCicli();
+  /** Strategia opzionale di protezione dai cicli (null = disattivata,
+   *  come previsto dalla consegna: la tavola non ha cicli infiniti).
+   *  Per attivarla: setProtezioneCicli(new ControlloCicli()). */
+  private ProtezioneCicli protezioneCicli = null;
+
+  /** Innesta una protezione opzionale contro i cicli infiniti.
+   *  @param p la strategia da usare, oppure null per disattivarla
+   *         (comportamento di default) */
+  public void setProtezioneCicli(ProtezioneCicli p) { protezioneCicli = p; }
 
   /** Costruisce il motore leggendo la tavola dal file dato e creando
    *  i due giocatori coi nomi dati, entrambi nella casella di partenza.
@@ -54,7 +62,8 @@ public class GiocoOca implements MotoreOca
   public int tiraDado()
   {
     ultimoDado = 1 + (int)(Math.random()*6);
-    controlloCicli.reset(); // un nuovo tiro ricomincia da capo la memoria dei cicli
+    if (protezioneCicli != null) // un nuovo tiro azzera la memoria dei cicli
+      protezioneCicli.reset();
     return ultimoDado;
   }
 
@@ -195,15 +204,15 @@ public class GiocoOca implements MotoreOca
 
   /** @return quantita' (con segno) di ulteriori caselle che il giocatore
    *          corrente deve percorrere per effetto della casella su cui
-   *          si trova; 0 se la casella non ha effetto o se ControlloCicli
-   *          ha rilevato un ciclo (per esempio il rimbalzo dal traguardo
-   *          riporta su una casella gia' visitata con lo stesso dado) */
+   *          si trova; 0 se la casella non ha effetto o se la protezione
+   *          opzionale (se innestata) ha rilevato un ciclo */
   public int effettoCasella()
   {
     Casella c = casellaCorrente();
-    // Anti-ciclo demandato a ControlloCicli: se lo stato (casella, dado)
-    // e' gia' stato visto in questo turno, siamo in un loop: stop.
-    if (!controlloCicli.registra(c.indice(), ultimoDado))
+    // Protezione opzionale: se lo stato (casella, dado) e' gia' stato
+    // visto in questo turno, siamo in un loop: stop. Se non e' innestata
+    // nessuna protezione, si applica semplicemente l'effetto della casella.
+    if (protezioneCicli != null && !protezioneCicli.registra(c.indice(), ultimoDado))
       return 0;
     return c.effetto(ultimoDado);
   }
