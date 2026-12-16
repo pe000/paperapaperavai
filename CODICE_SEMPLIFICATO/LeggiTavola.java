@@ -6,7 +6,7 @@ import java.util.List;
 
 /**
  * Legge il file che descrive la tavola di gioco e costruisce
- * direttamente l'array delle caselle (versione semplificata).
+ * direttamente l'array delle caselle.
  *
  * Ogni riga malformata produce una IOException con il numero di
  * riga e una descrizione chiara del problema (valore non numerico,
