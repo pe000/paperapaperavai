@@ -140,37 +140,19 @@ public class GiocoOca implements MotoreOca
     int pos = giocatori[turno].posizione();
     int trag = traguardo();
 
-    if (quantita >= 0) // avanti (o fermo)
+    if (quantita >= 0) // avanti (o fermo), con eventuale rimbalzo dal traguardo
     {
       int dest = pos + quantita;
-      if (dest <= trag) // arrivo semplice, anche esattamente sul traguardo
-      {
-        s.avanti = quantita;
-        s.indietro = 0;
-        s.arrivo = dest;
-      }
-      else // supera il traguardo: rimbalza indietro
-      {
-        s.avanti = trag - pos;
-        s.indietro = dest - trag;
-        s.arrivo = trag - s.indietro;
-        if (s.arrivo < 0) // non si puo' arretrare prima della partenza
-        {
-          s.indietro = trag;
-          s.arrivo = 0;
-        }
-      }
+      int rimbalzo = Math.max(0, dest - trag);  // passi che superano il traguardo
+      s.avanti = quantita - rimbalzo;          // avanzo solo fino al traguardo
+      s.indietro = rimbalzo;                   // poi torno indietro dei passi restanti
+      s.arrivo = Math.max(0, dest - 2*rimbalzo); // mai prima della partenza
     }
-    else // indietro
+    else // indietro, mai prima della partenza
     {
       s.avanti = 0;
-      s.indietro = -quantita;
-      s.arrivo = pos + quantita;
-      if (s.arrivo < 0) // non si puo' andare prima della partenza
-      {
-        s.indietro = pos;
-        s.arrivo = 0;
-      }
+      s.arrivo = Math.max(0, pos + quantita);
+      s.indietro = pos - s.arrivo; // il clamp a 0 accorcia l'arretramento
     }
     return s;
   }
