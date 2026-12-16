@@ -78,6 +78,9 @@ public class GiocoOca implements MotoreOca
   /** @return numero di caselle del gioco, senza partenza e traguardo */
   public int numeroCaselle() { return caselle.length - 2; }
 
+  /** @return indice della casella del traguardo (l'ultima dell'array) */
+  private int traguardo() { return caselle.length - 1; }
+
   /** @return casella su cui si trova il giocatore corrente */
   private Casella casellaCorrente() { return caselle[giocatori[turno].posizione()]; }
 
@@ -122,18 +125,16 @@ public class GiocoOca implements MotoreOca
   /** @return vero se uno dei due giocatori e' sul traguardo */
   public boolean fineGioco()
   {
-    int traguardo = caselle.length - 1;
-    return giocatori[0].posizione() == traguardo
-        || giocatori[1].posizione() == traguardo;
+    return giocatori[0].posizione() == traguardo()
+        || giocatori[1].posizione() == traguardo();
   }
 
   /** @return indice del giocatore sul traguardo, oppure -999 se
    *          nessuno ha ancora vinto */
   public int vincitore()
   {
-    int traguardo = caselle.length - 1;
     for (int i = 0; i < 2; i++)
-      if (giocatori[i].posizione() == traguardo)
+      if (giocatori[i].posizione() == traguardo())
         return i;
     return -999;
   }
@@ -151,12 +152,12 @@ public class GiocoOca implements MotoreOca
   {
     Spostamento s = new Spostamento();
     int pos = giocatori[turno].posizione();
-    int traguardo = caselle.length - 1;
+    int trag = traguardo();
 
     if (quantita >= 0) // avanti (o fermo)
     {
       int dest = pos + quantita;
-      if (dest <= traguardo) // arrivo semplice, anche esattamente sul traguardo
+      if (dest <= trag) // arrivo semplice, anche esattamente sul traguardo
       {
         s.avanti = quantita;
         s.indietro = 0;
@@ -164,12 +165,12 @@ public class GiocoOca implements MotoreOca
       }
       else // supera il traguardo: rimbalza indietro
       {
-        s.avanti = traguardo - pos;
-        s.indietro = dest - traguardo;
-        s.arrivo = traguardo - s.indietro;
+        s.avanti = trag - pos;
+        s.indietro = dest - trag;
+        s.arrivo = trag - s.indietro;
         if (s.arrivo < 0) // non si puo' arretrare prima della partenza
         {
-          s.indietro = traguardo;
+          s.indietro = trag;
           s.arrivo = 0;
         }
       }
