@@ -2,27 +2,21 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * Rilevatore di cicli (versione semplificata, separata dal motore).
+ * Implementazione opzionale di ProtezioneCicli (un "di piu'", non
+ * essenziali per il funzionamento del programma).
  *
- * Durante un turno un giocatore puo' essere spinto da casella in
- * casella dagli effetti (AVANTI, INDIETRO, RADDOPPIA, RITIRA...).
- * Se la tavola fosse fatta male potrebbe succedere un ciclo infinito
- * (per esempio: casella 10 AVANTI 8 e casella 18 INDIETRO 8, oppure
- * un rimbalzo dal traguardo che riporta su una casella RADDOPPIA gia'
- * visitata con lo stesso dado).
+ * Tiene l'insieme degli stati (casella, dado) gia' visti nel turno
+ * corrente: se uno stato si ripete siamo in un ciclo infinito (per
+ * esempio AVANTI 8 / INDIETRO 8, oppure il rimbalzo dal traguardo che
+ * riporta su una casella RADDOPPIA gia' visitata con lo stesso dado)
+ * e il metodo registra() ritorna false, fermando gli effetti.
  *
- * Questa classe tiene traccia degli stati gia' visti in un turno,
- * dove uno stato e' la coppia (casella, valore del dado). Se uno
- * stato si ripete, siamo in un ciclo: il metodo registra() ritorna
- * false e il motore deve fermare gli effetti del turno.
- *
- * Uso:
- *   ControlloCicli cicli = new ControlloCicli();
- *   cicli.reset();                       // a ogni nuovo tiro di dado
- *   if (!cicli.registra(casella, dado))   // true = stato nuovo, false = ciclo!
- *     ...ferma gli effetti...
+ * Per usarla (opzionale):
+ *   GiocoOca g = new GiocoOca("oca19.txt", "Mario", "Luigi");
+ *   g.setProtezioneCicli(new ControlloCicli());
+ * Senza questa riga il gioco si comporta come previsto dalla consegna.
  */
-public class ControlloCicli
+public class ControlloCicli implements ProtezioneCicli
 {
   /** Insieme degli stati (casella, dado) gia' visti nel turno corrente. */
   private final Set<Long> statiVisti = new HashSet<Long>();
