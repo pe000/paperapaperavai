@@ -11,10 +11,28 @@ import java.awt.Color;
  *
  * Indici: 0 = partenza, 1..N = caselle intermedie, N+1 = traguardo.
  */
-public class Casella
+public class Casella implements ParoleChiave
 {
   /** I possibili tipi di casella. */
   public enum Tipo { PARTENZA, NORMALE, AVANTI, INDIETRO, RADDOPPIA, RITIRA, TRAGUARDO }
+
+  /** Factory: crea la casella speciale descritta da una parola chiave
+   *  del file di input (una delle costanti di ParoleChiave).
+   *  Per aggiungere un nuovo tipo di casella basta aggiungere una voce
+   *  all'enum Tipo e un caso qui.
+   *  @param indice indice della casella
+   *  @param parola parola chiave del tipo (PAROLA_AVANTI, ...)
+   *  @param argomento argomento letto dal file (solo AVANTI/INDIETRO)
+   *  @return la casella corrispondente
+   *  @throws IllegalArgumentException se la parola non e' una parola chiave valida */
+  public static Casella creaDaParola(int indice, String parola, int argomento)
+  {
+    if (parola.equals(PAROLA_AVANTI))         return new Casella(indice, Tipo.AVANTI, argomento);
+    if (parola.equals(PAROLA_INDIETRO))       return new Casella(indice, Tipo.INDIETRO, argomento);
+    if (parola.equals(PAROLA_RITIRA))         return new Casella(indice, Tipo.RITIRA, 0);
+    if (parola.equals(PAROLA_RADDOPPIA))     return new Casella(indice, Tipo.RADDOPPIA, 0);
+    throw new IllegalArgumentException("Tipo di casella non valido: "+parola);
+  }
 
   /** Indice della casella. */
   private final int indice;
@@ -94,15 +112,17 @@ public class Casella
   /** @return descrizione testuale della casella e del suo effetto */
   public String descrizione()
   {
+    String effetto;
     switch (tipo)
     {
-      case PARTENZA:   return "Casella "+indice+": la partenza, qui tutto ha inizio!";
-      case AVANTI:     return "Casella "+indice+": AVANTI! Avanza ancora di "+argomento+" caselle.";
-      case INDIETRO:   return "Casella "+indice+": INDIETRO! Torna indietro di "+argomento+" caselle.";
-      case RADDOPPIA: return "Casella "+indice+": RADDOPPIA! Raddoppia il dado e avanza ancora.";
-      case RITIRA:     return "Casella "+indice+": RITIRA! Che fortuna, tira di nuovo il dado.";
-      case TRAGUARDO:  return "Casella "+indice+": il TRAGUARDO, chi ci arriva ha vinto!";
-      default:         return "Casella "+indice+": normale, niente di speciale.";
+      case PARTENZA:   effetto = "la partenza, qui tutto ha inizio!"; break;
+      case AVANTI:     effetto = "AVANTI! Avanza ancora di "+argomento+" caselle."; break;
+      case INDIETRO:   effetto = "INDIETRO! Torna indietro di "+argomento+" caselle."; break;
+      case RADDOPPIA: effetto = "RADDOPPIA! Raddoppia il dado e avanza ancora."; break;
+      case RITIRA:     effetto = "RITIRA! Che fortuna, tira di nuovo il dado."; break;
+      case TRAGUARDO:  effetto = "il TRAGUARDO, chi ci arriva ha vinto!"; break;
+      default:         effetto = "normale, niente di speciale.";
     }
+    return "Casella "+indice+": "+effetto;
   }
 }
