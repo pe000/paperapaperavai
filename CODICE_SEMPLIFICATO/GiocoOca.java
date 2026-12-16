@@ -9,11 +9,9 @@ import java.io.IOException;
  * le caselle e i due giocatori; da quel momento i metodi
  * dell'interfaccia MotoreOca fanno avanzare il gioco.
  *
- * Il controllo dei cicli infiniti NON e' hard-coded qui e NON e'
- * essenziale: la consegna assume che la tavola sia ben fatta e non
- * presenti cicli. Chi vuole, puo' innestare una protezione opzionale
- * (per esempio ControlloCicli) con setProtezioneCicli(...); senza
- * quella chiamata il gioco funziona normalmente.
+ * La consegna assume che la tavola sia ben fatta, cioe' senza cicli
+ * infiniti di caselle: percio' qui non c'e' nessun controllo di
+ * ripetizione, il motore e' semplice.
  */
 public class GiocoOca implements MotoreOca
 {
@@ -28,16 +26,6 @@ public class GiocoOca implements MotoreOca
 
   /** Valore dell'ultimo dado tirato. */
   private int ultimoDado;
-
-  /** Strategia opzionale di protezione dai cicli (null = disattivata,
-   *  come previsto dalla consegna: la tavola non ha cicli infiniti).
-   *  Per attivarla: setProtezioneCicli(new ControlloCicli()). */
-  private ProtezioneCicli protezioneCicli = null;
-
-  /** Innesta una protezione opzionale contro i cicli infiniti.
-   *  @param p la strategia da usare, oppure null per disattivarla
-   *         (comportamento di default) */
-  public void setProtezioneCicli(ProtezioneCicli p) { protezioneCicli = p; }
 
   /** Costruisce il motore leggendo la tavola dal file dato e creando
    *  i due giocatori coi nomi dati, entrambi nella casella di partenza.
@@ -62,8 +50,6 @@ public class GiocoOca implements MotoreOca
   public int tiraDado()
   {
     ultimoDado = 1 + (int)(Math.random()*6);
-    if (protezioneCicli != null) // un nuovo tiro azzera la memoria dei cicli
-      protezioneCicli.reset();
     return ultimoDado;
   }
 
@@ -205,16 +191,9 @@ public class GiocoOca implements MotoreOca
 
   /** @return quantita' (con segno) di ulteriori caselle che il giocatore
    *          corrente deve percorrere per effetto della casella su cui
-   *          si trova; 0 se la casella non ha effetto o se la protezione
-   *          opzionale (se innestata) ha rilevato un ciclo */
+   *          si trova (la consegna assume che non ci siano cicli infiniti) */
   public int effettoCasella()
   {
-    Casella c = casellaCorrente();
-    // Protezione opzionale: se lo stato (casella, dado) e' gia' stato
-    // visto in questo turno, siamo in un loop: stop. Se non e' innestata
-    // nessuna protezione, si applica semplicemente l'effetto della casella.
-    if (protezioneCicli != null && !protezioneCicli.registra(c.indice(), ultimoDado))
-      return 0;
-    return c.effetto(ultimoDado);
+    return casellaCorrente().effetto(ultimoDado);
   }
 }
