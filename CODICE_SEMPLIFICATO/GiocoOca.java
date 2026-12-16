@@ -9,9 +9,9 @@ import java.io.IOException;
  * le caselle e i due giocatori; da quel momento i metodi
  * dell'interfaccia MotoreOca fanno avanzare il gioco.
  *
- * La consegna assume che la tavola sia ben fatta, cioe' senza cicli
- * infiniti di caselle: percio' qui non c'e' nessun controllo di
- * ripetizione, il motore e' semplice.
+ * La consegna assume che la tavola sia ben fatta, cioè senza cicli
+ * infiniti di caselle: perciò qui non c'è nessun controllo di
+ * ripetizione, il motore è semplice.
  */
 public class GiocoOca implements MotoreOca
 {
@@ -94,7 +94,7 @@ public class GiocoOca implements MotoreOca
     return giocatori[indice].posizione();
   }
 
-  /** Lancia IllegalArgumentException se indice non e' in 0..limite-1. */
+  /** Lancia IllegalArgumentException se indice non è in 0..limite-1. */
   private void controlla(int indice, int limite, String cosa)
   {
     if (indice < 0 || indice >= limite)
@@ -108,7 +108,7 @@ public class GiocoOca implements MotoreOca
    *          (si trova su una casella NORMALE o sulla PARTENZA) */
   public boolean fineTurno() { return casellaCorrente().turnoFinito(); }
 
-  /** @return vero se uno dei due giocatori e' sul traguardo */
+  /** @return vero se uno dei due giocatori è sul traguardo */
   public boolean fineGioco()
   {
     return casellaGiocatore(0) == traguardo()
@@ -130,7 +130,7 @@ public class GiocoOca implements MotoreOca
   /** Calcola (senza eseguirlo) lo spostamento del giocatore corrente
    *  di un certo numero di caselle: positivo in avanti, negativo indietro.
    *  Se avanzando si supera il traguardo, il giocatore rimbalza
-   *  indietro dal traguardo; non si puo' pero' arretrare prima
+   *  indietro dal traguardo; non si può però arretrare prima
    *  della partenza.
    *  @param quantita numero di caselle (con segno) di cui muoversi
    *  @return lo spostamento calcolato */
@@ -171,7 +171,7 @@ public class GiocoOca implements MotoreOca
    *          corrente, con il suo effetto */
   public String guardaCasella() { return casellaCorrente().descrizione(); }
 
-  /** @return quantita' (con segno) di ulteriori caselle che il giocatore
+  /** @return quantità (con segno) di ulteriori caselle che il giocatore
    *          corrente deve percorrere per effetto della casella su cui
    *          si trova (la consegna assume che non ci siano cicli infiniti) */
   public int effettoCasella()
