@@ -3,7 +3,7 @@ import java.awt.Color;
 /**
  * Giocatore del gioco dell'oca (versione semplificata).
  * Ha un nome, un colore per il segnalino e una posizione,
- * cioe' l'indice della casella che occupa correntemente.
+ * cioè l'indice della casella che occupa correntemente.
  */
 public class Giocatore
 {
