@@ -9,7 +9,7 @@ import java.util.List;
  * direttamente l'array delle caselle (versione semplificata).
  *
  * Ogni riga malformata produce una IOException con il numero di
- * riga e una descrizione clara del problema (valore non numerico,
+ * riga e una descrizione chiara del problema (valore non numerico,
  * indice fuori range, argomento mancante o di troppo, tipo sconosciuto,
  * AVANTI/INDIETRO che superano i bordi, FINE mancante...).
  *
