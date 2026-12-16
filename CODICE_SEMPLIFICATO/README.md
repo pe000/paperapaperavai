@@ -17,7 +17,9 @@ Questa cartella contiene:
 
 - `Casella.java`: un'unica classe con un `enum Tipo` al posto di 9
   file (Casella, CasellaSpeciale, CasellaNormale, ...). Colore,
-  effetto e descrizione sono gestiti in un unico `switch`.
+  effetto e descrizione sono gestiti in un unico `switch`, e la
+  factory `creaDaParola(...)` mappa le parole chiave del file ai
+  tipi (aggiungere un tipo = una riga in più nella factory).
 - `LeggiTavola.java`: lettura del file in un solo metodo statico che
   ritorna direttamente l'array delle caselle, al posto della classe
   interna `Terna` e dello scorrimento distruttivo
@@ -32,7 +34,8 @@ Questa cartella contiene:
   se uno si ripete (per esempio AVANTI 8 / INDIETRO 8, o il rimbalzo
   dal traguardo su una casella RADDOPPIA gia' visitata).
 - `GiocoOca.java`: stessa interfaccia `MotoreOca` della consegna,
-  con un unico metodo `controlla()` per gli indici.
+  con un unico metodo `controlla()` per gli indici e un unico
+  `traguardo()` per l'ultima casella.
 
 ## Come si compila e si esegue
 
