@@ -1,1 +1,42 @@
-# test
+# CODICE_SEMPLIFICATO
+
+Versione semplificata e leggibile del progetto "gioco dell'oca".
+I file originali della consegna in `ESE_JAVA_2026/` e il codice
+gia' presente in `COMPITO FINITO/` **non sono stati modificati**.
+
+Questa cartella contiene:
+
+- la **replica integrale di `ESE_JAVA_2026/`** (sorgenti java,
+  javadoc html, css, tavole `.txt`, testo `.pdf`), con una sola
+  modifica: in `AnimazioneOca.java` la riga `new NOMEDELLACLASSE(...)`
+  e' diventata `new GiocoOca(...)`, con un commento che lo segnala;
+- i file semplificati del motore: `Casella.java`, `Giocatore.java`,
+  `LeggiTavola.java`, `GiocoOca.java` e `ControlloCicli.java`.
+
+## Cosa cambia rispetto a COMPITO FINITO
+
+- `Casella.java`: un'unica classe con un `enum Tipo` al posto di 9
+  file (Casella, CasellaSpeciale, CasellaNormale, ...). Colore,
+  effetto e descrizione sono gestiti in un unico `switch`.
+- `LeggiTavola.java`: lettura del file in un solo metodo statico che
+  ritorna direttamente l'array delle caselle, al posto della classe
+  interna `Terna` e dello scorrimento distruttivo
+  `ancora()/quiIndice()/avanti()` di `LeggiOca`.
+- `ControlloCicli.java`: **classe separata** che rileva i cicli
+  infiniti (per esempio AVANTI 8 / INDIETRO 8 che si rimandano
+  indietro, o il rimbalzo dal traguardo su una casella gia' visitata).
+  Tiene l'insieme degli stati (casella, dado) gia' visti nel turno:
+  se uno si ripete, il turno si ferma. In `GiocoOca` non c'e' piu'
+  nessun anti-ciclo hard-coded, solo `controlloCicli.reset()` in
+  `tiraDado()` e `controlloCicli.registra(...)` in `effettoCasella()`.
+- `GiocoOca.java`: stessa interfaccia `MotoreOca` della consegna,
+  con un unico metodo `controlla()` per gli indici.
+
+## Come si compila e si esegue
+
+Tutti i `.java` di questa cartella si compilano insieme:
+
+```
+javac CODICE_SEMPLIFICATO/*.java
+java AnimazioneOca CODICE_SEMPLIFICATO/oca19.txt Mario Luigi
+```
