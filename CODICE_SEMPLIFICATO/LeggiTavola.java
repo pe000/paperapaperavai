@@ -6,7 +6,7 @@ import java.util.List;
 
 /**
  * Legge il file che descrive la tavola di gioco e costruisce
- * direttamente l'array delle caselle.
+ * direttamente l'array delle caselle (versione semplificata).
  *
  * Ogni riga malformata produce una IOException con il numero di
  * riga e una descrizione chiara del problema (valore non numerico,
@@ -26,8 +26,8 @@ public class LeggiTavola implements ParoleChiave
    *  (partenza) a N+1 (traguardo).
    *  @param nomeFile nome del file da cui leggere la tavola
    *  @return array delle caselle della tavola
-   *  @throws IOException se il file non esiste, non e' leggibile
-   *          o la sua sintassi non e' valida */
+   *  @throws IOException se il file non esiste, non è leggibile
+   *          o la sua sintassi non è valida */
   public static Casella[] leggi(String nomeFile) throws IOException
   {
     // leggo tutte le righe del file (senza spazi ai bordi) in una riga sola
@@ -79,7 +79,7 @@ public class LeggiTavola implements ParoleChiave
    *  @param riga numero di riga nel file, per i messaggi di errore
    *  @param n numero totale di caselle intermedie
    *  @return la casella speciale descritta dalla riga
-   *  @throws IOException se la riga non e' valida */
+   *  @throws IOException se la riga non è valida */
   private static Casella leggiCasellaSpeciale(String[] parti, int riga, int n) throws IOException
   {
     if (parti.length < 2 || parti.length > 3)
@@ -116,17 +116,17 @@ public class LeggiTavola implements ParoleChiave
     else
       throw new IOException("Errore riga "+riga+": tipo di casella non valido: "+tipo);
 
-    // il tipo e' valido: la factory lo mappa al Casella.Tipo corrispondente
+    // il tipo è valido: la factory lo mappa al Casella.Tipo corrispondente
     return Casella.creaDaParola(indice, tipo, argomento);
   }
 
-  /** Converte una stringa in intero; se il valore e' irregolare lancia
+  /** Converte una stringa in intero; se il valore è irregolare lancia
    *  IOException con il numero di riga, invece di una NumberFormatException.
    *  @param s la stringa da convertire
    *  @param riga numero di riga del file, per il messaggio di errore
    *  @param cosa descrizione del valore atteso, per il messaggio di errore
    *  @return il numero letto
-   *  @throws IOException se la stringa non e' un numero intero valido */
+   *  @throws IOException se la stringa non è un numero intero valido */
   private static int parseIntero(String s, int riga, String cosa) throws IOException
   {
     try
