@@ -24,7 +24,7 @@ public class Casella implements ParoleChiave
    *  @param parola parola chiave del tipo (PAROLA_AVANTI, ...)
    *  @param argomento argomento letto dal file (solo AVANTI/INDIETRO)
    *  @return la casella corrispondente
-   *  @throws IllegalArgumentException se la parola non e' una parola chiave valida */
+   *  @throws IllegalArgumentException se la parola non è una parola chiave valida */
   public static Casella creaDaParola(int indice, String parola, int argomento)
   {
     if (parola.equals(PAROLA_AVANTI))         return new Casella(indice, Tipo.AVANTI, argomento);
