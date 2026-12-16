@@ -1,4 +1,6 @@
-import java.io.*;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,17 +25,10 @@ public class LeggiTavola implements ParoleChiave
    *          o la sua sintassi non e' valida */
   public static Casella[] leggi(String nomeFile) throws IOException
   {
+    // leggo tutte le righe del file (senza spazi ai bordi) in una riga sola
     List<String> righe = new ArrayList<String>();
-    BufferedReader in = new BufferedReader(new FileReader(nomeFile));
-    try
-    {
-      for (String riga = in.readLine(); riga != null; riga = in.readLine())
-        righe.add(riga.trim());
-    }
-    finally
-    {
-      in.close();
-    }
+    for (String riga : Files.readAllLines(Paths.get(nomeFile)))
+      righe.add(riga.trim());
     if (righe.isEmpty())
       throw new IOException("File della tavola vuoto: "+nomeFile);
 
