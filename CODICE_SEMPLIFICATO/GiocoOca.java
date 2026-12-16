@@ -132,23 +132,20 @@ public class GiocoOca implements MotoreOca
    *  Se avanzando si supera il traguardo, il giocatore rimbalza
    *  indietro dal traguardo; non si puo' pero' arretrare prima
    *  della partenza.
-   *  @param risultatoTiro numero di caselle (con segno) di cui muoversi:
-   *          di solito e' il risultato del tiro del dado, ma puo' essere
-   *          anche la quantita' dell'effetto di una casella speciale
-   *          (per RADDOPPIA coincide col dado, per INDIETRO e' negativa)
+   *  @param quantita numero di caselle (con segno) di cui muoversi
    *  @return lo spostamento calcolato */
-  public Spostamento calcolaSpostamento(int risultatoTiro)
+  public Spostamento calcolaSpostamento(int quantita)
   {
     Spostamento s = new Spostamento();
     int pos = giocatori[turno].posizione();
     int trag = traguardo();
 
-    if (risultatoTiro >= 0) // avanti (o fermo)
+    if (quantita >= 0) // avanti (o fermo)
     {
-      int dest = pos + risultatoTiro;
+      int dest = pos + quantita;
       if (dest <= trag) // arrivo semplice, anche esattamente sul traguardo
       {
-        s.avanti = risultatoTiro;
+        s.avanti = quantita;
         s.indietro = 0;
         s.arrivo = dest;
       }
@@ -167,8 +164,8 @@ public class GiocoOca implements MotoreOca
     else // indietro
     {
       s.avanti = 0;
-      s.indietro = -risultatoTiro;
-      s.arrivo = pos + risultatoTiro;
+      s.indietro = -quantita;
+      s.arrivo = pos + quantita;
       if (s.arrivo < 0) // non si puo' andare prima della partenza
       {
         s.indietro = pos;
