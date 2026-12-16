@@ -11,7 +11,7 @@ Questa cartella contiene:
   modifica: in `AnimazioneOca.java` la riga `new NOMEDELLACLASSE(...)`
   e' diventata `new GiocoOca(...)`, con un commento che lo segnala;
 - i file semplificati del motore: `Casella.java`, `Giocatore.java`,
-  `LeggiTavola.java`, `GiocoOca.java` e `ControlloCicli.java`.
+  `LeggiTavola.java` e `GiocoOca.java`.
 
 ## Cosa cambia rispetto a COMPITO FINITO
 
@@ -24,18 +24,10 @@ Questa cartella contiene:
   ritorna direttamente l'array delle caselle, al posto della classe
   interna `Terna` e dello scorrimento distruttivo
   `ancora()/quiIndice()/avanti()` di `LeggiOca`.
-- `ProtezioneCicli.java` + `ControlloCicli.java`: **protezione opzionale**
-  contro i cicli infiniti (un "di piu'", non essenziale). La consegna
-  assume che la tavola non abbia cicli, e `GiocoOca` di default non
-  usa nessuna protezione: funziona lo stesso anche se
-  `ControlloCicli.java` viene eliminato. Per attivarla basta:
-  `g.setProtezioneCicli(new ControlloCicli());` — tiene l'insieme
-  degli stati (casella, dado) gia' visti nel turno e ferma il turno
-  se uno si ripete (per esempio AVANTI 8 / INDIETRO 8, o il rimbalzo
-  dal traguardo su una casella RADDOPPIA gia' visitata).
 - `GiocoOca.java`: stessa interfaccia `MotoreOca` della consegna,
   con un unico metodo `controlla()` per gli indici e un unico
-  `traguardo()` per l'ultima casella.
+  `traguardo()` per l'ultima casella. Come da consegna, si assume
+  che la tavola sia ben fatta: nessun controllo sui cicli infiniti.
 
 ## Come si compila e si esegue
 
