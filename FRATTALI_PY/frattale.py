@@ -8,7 +8,7 @@ Uso:
   <nome_frattale>  chiave del dizionario FRATTALI qui sotto
   <N>              numero di iterazioni (espansioni)
   string <file>    scrive la stringa di simboli dopo N espansioni
-  pnt <file>       scrive i punti della curva (formato pnt: x<TAB>y per riga),
+  pnt <file>       scrive i punti della curva (formato pnt: x<SPAZIO>y per riga),
                    visualizzabile con plot_curve.py / gnuplot / PlotCurve.java
 
 Senza argomenti stampa le istruzioni.
@@ -28,23 +28,35 @@ import math
 # sostituzione_finale: dizionario applicato una sola volta dopo le N espansioni
 # (angolo, curva iniziale e regole degli esempi: dal testo dell'esercitazione)
 FRATTALI = {
-    "koch":         (60, "+A++A++A", {"A": "A-A++A-A"}, {}),                # fiocco di neve di Koch
-    "koch_aperta":  (60, "A",         {"A": "A-A++A-A"}, {}),                # curva di Koch aperta
-    "drago":        (45, "A-C-B",     {"A": "A-C-BB",
-                                       "B": "A+C+BC",
-                                       "C": "C"}, {}),                       # dragone (C non si espande)
-    "albero":       (45, "X",         {"X": "+BXXB+B", "B": "BB"},           # albero binario:
-                                      {"X": "A--A"}),                        #   dopo N espansioni X -> A--A
-    "gosper":       (60, "A",         {"A": "A-B--B+A++AA+B",
-                                       "B": "+A-BB--B-A++A+B"}, {}),         # flusso di Gosper
-    "sierpinski":   (120, "A-B-A",    {"A": "AA",
-                                       "B": "B-A+B+A-B"}, {}),               # contorno del gasket di Sierpinski
-    "hilbert":      (90, "Y",         {"X": "+Y+CX",
-                                       "C": "XC+Y+Y",
-                                       "Y": "-X-CY+C+YC-X"}, {}),            # curva di Hilbert (convenzione X/Y del testo)
-    "peano":        (90, "A+C+B-C-A", {"A+C+B-C-A": "A+C+B-C-A"+"CB-C-A+C+B"+"C"+"A+C+B-C-A"+"B",
-                                       "B-C-A+C+B": "CA+C+B-C-A"+"CB-C-A+C+B"+"C",
-                                       "C": "C"}, {}),                       # curva di Peano (regole multi-carattere)
+    "koch": (60, "+A++A++A", {"A": "A-A++A-A"}, {}),
+    "koch_aperta": (60, "A", {"A": "A-A++A-A"}, {}),
+    "drago": (45, "A-C-B", {
+        "A": "A-C-B",
+        "B": "A+C+B",
+        "C": "C"
+    }, {}),
+    "albero": (45, "X", {
+        "X": "+BXXB+",
+        "B": "BB"
+    }, {"X": "A--A"}),
+    "gosper": (60, "A", {
+        "A": "A-B--B+A++AA+B",
+        "B": "+A-BB--B-A++A+B"
+    }, {}),
+    "sierpinski": (120, "A-B-A", {
+        "A": "AA",
+        "B": "B-A+B+A-B"
+    }, {}),
+    "hilbert": (90, "Y", {
+        "X": "+Y+CX-C-XC+Y+",
+        "Y": "-X-CY+C+YC-X-",
+        "C": "C"
+    }, {}),
+    "peano": (90, "A+C+B-C-A", {
+        "A": "A+C+B-C-A" + "C" + "B-C-A+C+B" + "C" + "A+C+B-C-A",
+        "B": "B-C-A+C+B" + "C" + "A+C+B-C-A" + "C" + "B-C-A+C+B",
+        "C": "C"
+    }, {}),
 }
 
 
@@ -85,15 +97,15 @@ def disegna(stringa, angolo_gradi):
     disegna un segmento unitario nella direzione corrente.
     """
     angolo = math.radians(angolo_gradi)
-    x, y = 0.0, 0.0          # punto iniziale
-    theta = 0.0              # direzione iniziale: asse x
+    x, y = 0.0, 0.0
+    theta = 0.0
     punti = [(x, y)]
     for c in stringa:
         if c == '+':
             theta += angolo
         elif c == '-':
             theta -= angolo
-        else:                # lettera: segmento unitario nella direzione corrente
+        else:
             x += math.cos(theta)
             y += math.sin(theta)
             punti.append((x, y))
@@ -105,7 +117,7 @@ def stampa_istruzioni():
     print("Frattali disponibili: " + ", ".join(sorted(FRATTALI)))
     print("  N = numero di iterazioni")
     print("  string <file> = scrive la stringa di simboli dopo N espansioni")
-    print("  pnt <file>    = scrive i punti della curva (x<TAB>y per riga)")
+    print("  pnt <file>    = scrive i punti della curva (x<SPAZIO>y per riga)")
 
 
 def main():
@@ -140,10 +152,10 @@ def main():
         if spec == "string":
             f.write(curva + "\n")
             print(f"Scritta stringa di {len(curva)} simboli in {file_out}")
-        else:  # pnt
+        else:
             punti = disegna(curva, angolo)
             for x, y in punti:
-                f.write(f"{x}\t{y}\n")
+                f.write(f"{x} {y}\n")
             print(f"Scritti {len(punti)} punti in {file_out}")
 
 
