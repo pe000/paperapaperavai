@@ -25,7 +25,7 @@ FRATTALI = {
     "drago":        (45, "A-C-B",     {"A": "A-C-BB",
                                        "B": "A+C+BC",
                                        "C": "C"}),                      # dragone (C non si espande)
-    "albero":       (45, "X",         {"X": "+BXXB+B", "B": "BB"}),       # albero binario
+    "albero":       (45, "X",         {"X": "+BXXB+B", "B": "BB"}),       # albero binario (contorno: usa N alto, es. 8, per vederlo)
     "gosper":       (60, "A",         {"A": "A-B--B+A++AA+B",
                                        "B": "+A-BB--B-A++A+B"}),        # flusso di Gosper
     "sierpinski":   (60, "A",         {"A": "B-A-B", "B": "A+B+A"}),      # triangolo di Sierpinski (contorno)
