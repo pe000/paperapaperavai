@@ -12,31 +12,70 @@ Uso:
                    visualizzabile con plot_curve.py / gnuplot / PlotCurve.java
 
 Senza argomenti stampa le istruzioni.
+
+Convenzione dei segni: '+' ruota a destra (orario), '-' a sinistra,
+come nel testo. Il file pnt usa coordinate cartesiane (y verso l'alto);
+i visualizzatori forniti (plot_curve.py, PlotCurve.java) disegnano con
+y verso il basso, quindi a schermo la curva appare con la stessa
+orientazione delle figure del testo.
 """
 
 import sys
 import math
 
-# nome frattale -> (angolo in gradi, assioma, regole di espansione)
-# (angolo, curva iniziale e regole degli esempi: copiati dal testo dell'esercitazione)
+# nome frattale -> (angolo in gradi, assioma, regole, sostituzione_finale)
+# regole: dizionario che puo' avere chiavi multi-carattere (match più lungo)
+# sostituzione_finale: dizionario applicato una sola volta dopo le N espansioni
+# (angolo, curva iniziale e regole degli esempi: dal testo dell'esercitazione)
 FRATTALI = {
-    "koch":         (60, "+A++A++A", {"A": "A-A++A-A"}),                 # fiocco di neve di Koch
-    "koch_aperta":  (60, "A",         {"A": "A-A++A-A"}),                 # curva di Koch aperta
+    "koch":         (60, "+A++A++A", {"A": "A-A++A-A"}, {}),                # fiocco di neve di Koch
+    "koch_aperta":  (60, "A",         {"A": "A-A++A-A"}, {}),                # curva di Koch aperta
     "drago":        (45, "A-C-B",     {"A": "A-C-BB",
                                        "B": "A+C+BC",
-                                       "C": "C"}),                      # dragone (C non si espande)
-    "albero":       (45, "X",         {"X": "+BXXB+B", "B": "BB"}),       # albero binario (contorno: usa N alto, es. 8, per vederlo)
+                                       "C": "C"}, {}),                       # dragone (C non si espande)
+    "albero":       (45, "X",         {"X": "+BXXB+B", "B": "BB"},           # albero binario:
+                                      {"X": "A--A"}),                        #   dopo N espansioni X -> A--A
     "gosper":       (60, "A",         {"A": "A-B--B+A++AA+B",
-                                       "B": "+A-BB--B-A++A+B"}),        # flusso di Gosper
-    "sierpinski":   (60, "A",         {"A": "B-A-B", "B": "A+B+A"}),      # triangolo di Sierpinski (contorno)
+                                       "B": "+A-BB--B-A++A+B"}, {}),         # flusso di Gosper
+    "sierpinski":   (120, "A-B-A",    {"A": "AA",
+                                       "B": "B-A+B+A-B"}, {}),               # contorno del gasket di Sierpinski
+    "hilbert":      (90, "Y",         {"X": "+Y+CX",
+                                       "C": "XC+Y+Y",
+                                       "Y": "-X-CY+C+YC-X"}, {}),            # curva di Hilbert (convenzione X/Y del testo)
+    "peano":        (90, "A+C+B-C-A", {"A+C+B-C-A": "A+C+B-C-A"+"CB-C-A+C+B"+"C"+"A+C+B-C-A"+"B",
+                                       "B-C-A+C+B": "CA+C+B-C-A"+"CB-C-A+C+B"+"C",
+                                       "C": "C"}, {}),                       # curva di Peano (regole multi-carattere)
 }
 
 
 def espandi(stringa, regole, n):
-    """Espande la stringa n volte: sostituzione parallela delle regole."""
+    """Espande la stringa n volte: sostituzione parallela delle regole.
+
+    Le regole possono avere chiavi multi-carattere: a ogni passo si
+    cerca la chiave più lunga che matcha in posizione corrente.
+    """
+    chiavi = sorted(regole.keys(), key=len, reverse=True)
     for _ in range(n):
-        stringa = "".join(regole.get(c, c) for c in stringa)
+        nuova = []
+        i = 0
+        while i < len(stringa):
+            for k in chiavi:
+                if stringa.startswith(k, i):
+                    nuova.append(regole[k])
+                    i += len(k)
+                    break
+            else:
+                nuova.append(stringa[i])  # nessun match: copia il carattere
+                i += 1
+        stringa = "".join(nuova)
     return stringa
+
+
+def sostituisci_finale(stringa, regole):
+    """Applica una sostituzione di simboli (una passata, senza ricorsione)."""
+    if not regole:
+        return stringa
+    return "".join(regole.get(c, c) for c in stringa)
 
 
 def disegna(stringa, angolo_gradi):
@@ -93,8 +132,9 @@ def main():
         stampa_istruzioni()
         sys.exit(1)
 
-    angolo, assioma, regole = FRATTALI[nome]
+    angolo, assioma, regole, finale = FRATTALI[nome]
     curva = espandi(assioma, regole, n)
+    curva = sostituisci_finale(curva, finale)
 
     with open(file_out, "w") as f:
         if spec == "string":
