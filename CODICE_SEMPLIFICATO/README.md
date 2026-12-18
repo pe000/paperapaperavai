@@ -10,8 +10,8 @@ Questa cartella contiene:
   javadoc html, css, tavole `.txt`, testo `.pdf`), con una sola
   modifica: in `AnimazioneOca.java` la riga `new NOMEDELLACLASSE(...)`
   è diventata `new GiocoOca(...)`, con un commento che lo segnala;
-- i file semplificati del motore: `Casella.java`, `Giocatore.java`,
-  `LeggiTavola.java` e `GiocoOca.java`.
+- i file semplificati del motore: `Casella.java`, `Giocatore.java`
+  e `GiocoOca.java` (usa `LeggiOca` della consegna così com'è).
 
 ## Cosa cambia rispetto a COMPITO FINITO
 
@@ -20,15 +20,11 @@ Questa cartella contiene:
   effetto e descrizione sono gestiti in un unico `switch`, e la
   factory `creaDaParola(...)` mappa le parole chiave del file ai
   tipi (aggiungere un tipo = una riga in più nella factory).
-- `LeggiTavola.java`: lettura del file in un solo metodo statico che
-  ritorna direttamente l'array delle caselle, al posto della classe
-  interna `Terna` e dello scorrimento distruttivo
-  `ancora()/quiIndice()/avanti()` di `LeggiOca`. Ogni riga
-  malformata produce un errore con il numero di riga.
 - `GiocoOca.java`: stessa interfaccia `MotoreOca` della consegna,
   con un unico metodo `controlla()` per gli indici e un unico
   `traguardo()` per l'ultima casella. Come da consegna, si assume
   che la tavola sia ben fatta: nessun controllo sui cicli infiniti.
+  La lettura della tavola avviene con `LeggiOca` della consegna.
 
 ## Come si compila e si esegue
 
