@@ -20,12 +20,15 @@ import math
 # nome frattale -> (angolo in gradi, assioma, regole di espansione)
 # (angolo, curva iniziale e regole degli esempi: copiati dal testo dell'esercitazione)
 FRATTALI = {
-    "koch":         (60, "+A++A++A", {"A": "A-A++A-A"}),              # fiocco di neve di Koch
-    "koch_aperta":  (60, "A",         {"A": "A-A++A-A"}),              # curva di Koch aperta
+    "koch":         (60, "+A++A++A", {"A": "A-A++A-A"}),                 # fiocco di neve di Koch
+    "koch_aperta":  (60, "A",         {"A": "A-A++A-A"}),                 # curva di Koch aperta
     "drago":        (45, "A-C-B",     {"A": "A-C-BB",
                                        "B": "A+C+BC",
-                                       "C": "C"}),                   # curva del dragone (C non si espande)
-    "albero":       (45, "A",         {"A": "+BA-AB", "B": "BB"}),     # albero binario (angolo da verificare nel testo)
+                                       "C": "C"}),                      # dragone (C non si espande)
+    "albero":       (45, "X",         {"X": "+BXXB+B", "B": "BB"}),       # albero binario
+    "gosper":       (60, "A",         {"A": "A-B--B+A++AA+B",
+                                       "B": "+A-BB--B-A++A+B"}),        # flusso di Gosper
+    "sierpinski":   (60, "A",         {"A": "B-A-B", "B": "A+B+A"}),      # triangolo di Sierpinski (contorno)
 }
 
 
