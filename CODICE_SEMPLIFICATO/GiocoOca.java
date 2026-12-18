@@ -5,9 +5,10 @@ import java.io.IOException;
  * Motore del gioco dell'oca, versione semplificata (implementa
  * l'interfaccia MotoreOca della consegna, senza modificarla).
  *
- * Il costruttore legge la tavola da file (con LeggiTavola) e crea
- * le caselle e i due giocatori; da quel momento i metodi
- * dell'interfaccia MotoreOca fanno avanzare il gioco.
+ * Il costruttore legge la tavola da file con LeggiOca (la classe
+ * della consegna, usata così com'è) e crea le caselle e i due
+ * giocatori; da quel momento i metodi dell'interfaccia MotoreOca
+ * fanno avanzare il gioco.
  *
  * La consegna assume che la tavola sia ben fatta, cioè senza cicli
  * infiniti di caselle: perciò qui non c'è nessun controllo di
@@ -35,7 +36,22 @@ public class GiocoOca implements MotoreOca
    *  @throws IOException se ci sono problemi a leggere il file della tavola */
   public GiocoOca(String nomeFile, String nomeG1, String nomeG2) throws IOException
   {
-    caselle = LeggiTavola.leggi(nomeFile); // 0 partenza, 1..N, N+1 traguardo
+    // leggo la tavola con la classe della consegna, così com'è
+    LeggiOca lecteur = new LeggiOca(nomeFile);
+    int n = lecteur.numeroCaselle();
+    // 0 partenza, 1..N caselle intermedie (normali di default), N+1 traguardo
+    caselle = new Casella[n+2];
+    caselle[0] = new Casella(0, Casella.Tipo.PARTENZA, 0);
+    for (int i = 1; i <= n; i++)
+      caselle[i] = new Casella(i, Casella.Tipo.NORMALE, 0);
+    caselle[n+1] = new Casella(n+1, Casella.Tipo.TRAGUARDO, 0);
+    // caselle speciali lette da file, tramite la factory di Casella
+    while (lecteur.ancora())
+    {
+      int indice = lecteur.quiIndice();
+      caselle[indice] = Casella.creaDaParola(indice, lecteur.quiTipo(), lecteur.quiArgomento());
+      lecteur.avanti();
+    }
     giocatori = new Giocatore[2];
     giocatori[0] = new Giocatore(nomeG1, Color.red, 0);
     giocatori[1] = new Giocatore(nomeG2, Color.blue, 0);
