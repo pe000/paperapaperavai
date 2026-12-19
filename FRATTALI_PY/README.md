@@ -5,15 +5,15 @@ Programma Python per generare curve frattali (L-system) dell'esercitazione Pytho
 ## Uso
 
 ```
-python3 frattale.py <nome_frattale> <N> <string|pnt> <file_output>
+python3 frattale.py <nome_frattale> <N> <str|pnt> <file> [<str|pnt> <file> ...]
 ```
 
 - `nome_frattale`: una delle chiavi del dizionario `FRATTALI` in `frattale.py` (`koch`, `koch_aperta`, `drago`, `albero`, `gosper`, `sierpinski`, `hilbert`, `peano`)
-- `N`: numero di iterazioni (espansioni)
-- `string <file>`: scrive la stringa di simboli dopo N espansioni
+- `N`: numero di iterazioni (espansioni); con `N=0` si ottiene la curva iniziale
+- `str <file>`: scrive l'angolo di riferimento in gradi sulla prima riga e la stringa di simboli dopo N espansioni sulla seconda riga
 - `pnt <file>`: scrive i punti della curva (formato `x<TAB>y` per riga)
 
-Senza argomenti stampa le istruzioni.
+Senza argomenti stampa le istruzioni. Dopo `N` sono ammesse una o più coppie `str`/`pnt` + file di output.
 
 ## Visualizzare la curva
 
