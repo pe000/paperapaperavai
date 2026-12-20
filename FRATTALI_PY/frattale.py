@@ -27,7 +27,7 @@ import sys
 import math
 
 # nome frattale -> (angolo in gradi, assioma, regole, sostituzione_finale)
-# regole: dizionario che puo' avere chiavi multi-carattere (match più lungo)
+# regole: dizionario che puo' avere chiavi multi-carattere (match piÃ¹ lungo)
 # sostituzione_finale: dizionario applicato una sola volta dopo le N espansioni
 # (angolo, curva iniziale e regole)
 
@@ -84,7 +84,7 @@ def espandi(stringa: str, regole: dict[str, str], n: int) -> str:
     """Espande la stringa n volte in base alle regole, per generare
     le istruzioni da stampare.
     Le regole possono avere chiavi multi-carattere: a ogni passo si
-    cerca la chiave più lunga che matcha in posizione corrente.
+    cerca la chiave piÃ¹ lunga che matcha in posizione corrente.
     """
     chiavi: list[str] = sorted(regole.keys(), key=len, reverse=True)
     for _ in range(n):
@@ -189,15 +189,12 @@ def main() -> None:
     for spec, file_out in coppie:
         with open(file_out, "w") as f:
             if spec == "str":
-                f.write(f"{angolo}
-{curva}
-")
+                f.write(f"{angolo}\n{curva}\n")
                 print(f"Scritta stringa di {len(curva)} simboli (angolo {angolo} gradi) in {file_out}")
             else:
                 punti: list[tuple[float, float]] = disegna(curva, angolo)
                 for x, y in punti:
-                    f.write(f"{x}	{y}
-")
+                    f.write(f"{x}\t{y}\n")
                 print(f"Scritti {len(punti)} punti in {file_out}")
 
 
