@@ -32,9 +32,7 @@ import math
 # (angolo, curva iniziale e regole)
 
 FRATTALI: dict[str, tuple[int, str, dict[str, str], dict[str, str]]] = {
-    # snowflake CHIUSO: assioma a triangolo (A--A--A, giro 3x120Â°), quindi
-    # a ogni espansione N la curva resta un poligono chiuso
-    "koch": (60, "A--A--A", {"A": "A-A++A-A"}, {}),
+    "koch": (60, "+A++A++A++A+", {"A": "A-A++A-A"}, {}),
 
     "koch_aperta": (60, "A", {"A": "A-A++A-A"}, {}),
     "drago": (45, "A-C-B", {
