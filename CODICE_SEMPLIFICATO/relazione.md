@@ -62,6 +62,21 @@ spazio lineare. La semplificazione non ha cambiato la complessitÃ  asintotica 
 versione a 9 classi: cambia solo la costante (meno oggetti, meno dispatch dinamico), a favore
 della leggibilitÃ .
 
+## Considerazioni sull'estensibilitÃ 
+
+Ridurre 9 classi a 1 classe + `enum` + `switch` **non rende piÃ¹ difficile** inventare nuovi
+effetti: basta aggiungere una voce all'`enum Tipo`, un caso negli `switch` di `effetto()`/
+`descrizione()`/colore e una riga nella factory `creaDaParola` â tutto nello stesso file,
+senza toccare la logica del motore. Ã piÃ¹ facile che creare una nuova classe in una gerarchia.
+
+Il prezzo, in generale, Ã¨ il *open-closed principle*: con lo `switch` si **modifica codice
+esistente** (ogni metodo che fa switch sul tipo), mentre con il polimorfismo una nuova classe
+sovrascrive i metodi e non si tocca nulla di esistente. Con un insieme di tipi piccolo e
+stabile (come qui: 7 tipi) lo switch Ã¨ vantaggioso (compattezza, nessun dispatch dinamico);
+con tanti tipi che cambiano spesso il polimorfismo scala meglio. Da notare che un effetto
+nuovo richiede comunque una nuova parola chiave nel formato del file di input, a prescindere
+dall'implementazione.
+
 ## Verifica
 
 `javac` su tutti i sorgenti (13 classi); partite automatiche complete via `MotoreOca` su
