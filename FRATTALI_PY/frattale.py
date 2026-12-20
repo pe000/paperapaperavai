@@ -27,7 +27,7 @@ import sys
 import math
 
 # nome frattale -> (angolo in gradi, assioma, regole, sostituzione_finale)
-# regole: dizionario che puo' avere chiavi multi-carattere (match piÃ¹ lungo)
+# regole: dizionario che puo' avere chiavi multi-carattere (match più lungo)
 # sostituzione_finale: dizionario applicato una sola volta dopo le N espansioni
 # (angolo, curva iniziale e regole)
 
@@ -73,7 +73,8 @@ FRATTALI: dict[str, tuple[int, str, dict[str, str], dict[str, str]]] = {
         "Y": "-X-CY+C+YC-X-",
         "C": "C"
     }, {"X": "A+B+A", "Y": "A-B-A"}),
-
+    
+    # anche peano è uno spacefiller, ma si espande in un rettangolo con le stesse proporzioni tra i lati
     "peano": (90, "A+C+B-C-A", {
         "A": "A+C+B-C-A" + "C" + "B-C-A+C+B" + "C" + "A+C+B-C-A",
         "B": "B-C-A+C+B" + "C" + "A+C+B-C-A" + "C" + "B-C-A+C+B",
