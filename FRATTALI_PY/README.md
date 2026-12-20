@@ -8,7 +8,7 @@ Programma Python per generare curve frattali (L-system) dell'esercitazione Pytho
 python3 frattale.py <nome_frattale> <N> <str|pnt> <file> [<str|pnt> <file> ...]
 ```
 
-- `nome_frattale`: una delle chiavi del dizionario `FRATTALI` in `frattale.py` (`koch`, `drago`, `albero`, `gosper`, `sierpinski`, `hilbert`, `peano`)
+- `nome_frattale`: una delle chiavi del dizionario `FRATTALI` in `frattale.py` (`koch`, `drago`, `albero`, `albero_aperto`, `gosper`, `sierpinski`, `hilbert`, `peano`)
 - `N`: numero di iterazioni (espansioni); con `N=0` si ottiene la curva iniziale
 - `str <file>`: scrive l'angolo di riferimento in gradi sulla prima riga e la stringa di simboli dopo N espansioni sulla seconda riga
 - `pnt <file>`: scrive i punti della curva (formato `x<TAB>y` per riga)
