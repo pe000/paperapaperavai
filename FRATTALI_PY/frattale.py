@@ -91,7 +91,7 @@ def espandi(stringa: str, regole: dict[str, str], n: int) -> str:
     Espande la stringa n volte in base alle regole, per generare
     le istruzioni da stampare.
     Le regole possono avere chiavi multi-carattere: a ogni passo si
-    cerca la chiave piÃ¹ lunga che matcha in posizione corrente.
+    cerca la chiave più lunga uguale in posizione corrente.
     """
     chiavi: list[str] = sorted(regole.keys(), key=len, reverse=True)
     for _ in range(n):
@@ -150,7 +150,6 @@ def stampa_istruzioni() -> None:
     print("  str <file> = prima riga: angolo di riferimento in gradi;")
     print("               seconda riga: stringa di simboli dopo N espansioni")
     print("  pnt <file> = punti della curva, uno per riga, coordinate x<TAB>y separate da tabulazione")
-
 
 def main() -> None:
     if len(sys.argv) < 2:
