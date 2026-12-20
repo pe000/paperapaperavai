@@ -32,7 +32,9 @@ import math
 # (angolo, curva iniziale e regole)
 
 FRATTALI: dict[str, tuple[int, str, dict[str, str], dict[str, str]]] = {
-    "koch": (60, "+A++A++A++A+", {"A": "A-A++A-A"}, {}),
+    # assioma della consegna (fig. 2): +A++A++A+ = triangolo equilatero chiuso,
+    # giro netto 6*60 = 360; resta un poligono chiuso a ogni espansione N
+    "koch": (60, "+A++A++A+", {"A": "A-A++A-A"}, {}),
 
     "koch_aperta": (60, "A", {"A": "A-A++A-A"}, {}),
     "drago": (45, "A-C-B", {
