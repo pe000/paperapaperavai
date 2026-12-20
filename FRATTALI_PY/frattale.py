@@ -17,7 +17,7 @@ Uso:
                    visualizzabile con plot_curve.py / gnuplot / PlotCurve.java
 
 Senza argomenti stampa le istruzioni.
-Dopo <N> sono ammesse una o più coppie <str|pnt> <file>.
+Dopo <N> sono ammesse una o piÃ¹ coppie <str|pnt> <file>.
 
 Convenzione dei segni: '+' ruota a destra (senso orario), '-' a sinistra,
 come nel testo. In coordinate cartesiane (y verso l'alto) il senso orario
@@ -29,17 +29,13 @@ import sys
 import math
 
 # nome frattale -> (angolo in gradi, assioma, regole, sostituzione_finale)
-# regole: dizionario che puo' avere chiavi multi-carattere (match più lungo)
+# regole: dizionario che puo' avere chiavi multi-carattere (match piÃ¹ lungo)
 # sostituzione_finale: dizionario applicato una sola volta dopo le N espansioni
 # (angolo, curva iniziale e regole)
 
 FRATTALI: dict[str, tuple[int, str, dict[str, str], dict[str, str]]] = {
-    # assioma della consegna (fig. 2): +A++A++A+ = triangolo equilatero chiuso,
-    # giro netto 6*60 = 360; resta un poligono chiuso a ogni espansione N
-    "koch": (60, "+A++A++A+", {"A": "A-A++A-A"}, {}),
+    "koch": (60, "+A++A++A++A+", {"A": "A-A++A-A"}, {}),
 
-    "koch_aperta": (60, "A", {"A": "A-A++A-A"}, {}),
-    
     "drago": (45, "A-C-B", {
         "A": "A-C-B",
         "B": "A+C+B",
@@ -49,13 +45,6 @@ FRATTALI: dict[str, tuple[int, str, dict[str, str], dict[str, str]]] = {
     # versione "lunga" del testo: assioma XXXX = A--AA--AA--AA--A (quadrato,
     # figura 4); la curva risulta chiusa (frattale chiuso)
     "albero": (45, "XXXX", {
-        "X": "+BXXB+",
-        "B": "BB"
-    }, {"X": "A--A"}),
-
-    # versione "corta" del testo: assioma X = A--A ("forma classica dell'albero",
-    # curva aperta)
-    "albero_aperto": (45, "X", {
         "X": "+BXXB+",
         "B": "BB"
     }, {"X": "A--A"}),
@@ -77,7 +66,7 @@ FRATTALI: dict[str, tuple[int, str, dict[str, str], dict[str, str]]] = {
         "C": "C"
     }, {"X": "A+B+A", "Y": "A-B-A"}),
   
-    # anche peano è uno spacefiller, ma si espande in un rettangolo con le stesse proporzioni tra i lati
+    # anche peano Ã¨ uno spacefiller, ma si espande in un rettangolo con le stesse proporzioni tra i lati
     "peano": (90, "A+C+B-C-A", {
         "A": "A+C+B-C-A" + "C" + "B-C-A+C+B" + "C" + "A+C+B-C-A",
         "B": "B-C-A+C+B" + "C" + "A+C+B-C-A" + "C" + "B-C-A+C+B",
@@ -91,7 +80,7 @@ def espandi(stringa: str, regole: dict[str, str], n: int) -> str:
     Espande la stringa n volte in base alle regole, per generare
     le istruzioni da stampare.
     Le regole possono avere chiavi multi-carattere: a ogni passo si
-    cerca la chiave più lunga uguale in posizione corrente.
+    cerca la chiave piÃ¹ lunga uguale in posizione corrente.
     """
     chiavi: list[str] = sorted(regole.keys(), key=len, reverse=True)
     for _ in range(n):
