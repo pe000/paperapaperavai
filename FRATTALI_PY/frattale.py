@@ -125,7 +125,6 @@ def disegna(stringa: str, angolo_gradi: float) -> list[tuple[float, float]]:
     + gira a destra dell'angolo, - a sinistra, una lettera maiuscola
     disegna un segmento unitario nella direzione corrente.
     """
-
     angolo: float = math.radians(angolo_gradi)
     x: float = 0.0
     y: float = 0.0
