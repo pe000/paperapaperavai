@@ -6,21 +6,22 @@ Uso:
   python frattale.py <nome_frattale> <N> <str|pnt> <file> [<str|pnt> <file> ...]
 
   <nome_frattale>  chiave del dizionario FRATTALI qui sotto
+  
   <N>              numero di iterazioni (espansioni)
+  
   str <file>       scrive l'angolo di riferimento in gradi sulla prima riga
                    e la stringa di simboli dopo N espansioni sulla seconda
+                   
   pnt <file>       scrive i punti della curva (formato pnt: x<TAB>y per riga),
                    visualizzabile con plot_curve.py / gnuplot / PlotCurve.java
 
-Senza argomenti stampa le istruzioni. Dopo <N> sono ammesse una o piu'
-coppie <str|pnt> <file>.
+Senza argomenti stampa le istruzioni.
+Dopo <N> sono ammesse una o più coppie <str|pnt> <file>.
 
 Convenzione dei segni: '+' ruota a destra (senso orario), '-' a sinistra,
 come nel testo. In coordinate cartesiane (y verso l'alto) il senso orario
-corrisponde a theta che diminuisce, quindi nel file pnt le curve hanno
-la stessa orientazione dei dati delle figure del testo (es. Peano scende
-verso y negative); plot_curve.py (matplotlib, y verso l'alto) le mostra
-esattamente come nelle figure.
+corrisponde a theta che diminuisce di ciclo in ciclo, 
+quindi nel file pnt le curve hanno la stessa orientazione dei dati delle figure del testo.
 """
 
 import sys
@@ -37,6 +38,7 @@ FRATTALI: dict[str, tuple[int, str, dict[str, str], dict[str, str]]] = {
     "koch": (60, "+A++A++A+", {"A": "A-A++A-A"}, {}),
 
     "koch_aperta": (60, "A", {"A": "A-A++A-A"}, {}),
+    
     "drago": (45, "A-C-B", {
         "A": "A-C-B",
         "B": "A+C+B",
