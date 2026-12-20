@@ -1,4 +1,5 @@
-#!/usr/bin/env python3
+# !/usr/bin/env python3
+
 """
 Generatore di curve frattali (grammatica L-system).
 
@@ -20,8 +21,8 @@ Dopo <N> sono ammesse una o più coppie <str|pnt> <file>.
 
 Convenzione dei segni: '+' ruota a destra (senso orario), '-' a sinistra,
 come nel testo. In coordinate cartesiane (y verso l'alto) il senso orario
-corrisponde a theta che diminuisce di ciclo in ciclo, 
-quindi nel file pnt le curve hanno la stessa orientazione dei dati delle figure del testo.
+corrisponde a theta che diminuisce di ciclo in ciclo, quindi nel file pnt le curve 
+hanno la stessa orientazione dei dati delle figure del testo.
 """
 
 import sys
@@ -75,7 +76,7 @@ FRATTALI: dict[str, tuple[int, str, dict[str, str], dict[str, str]]] = {
         "Y": "-X-CY+C+YC-X-",
         "C": "C"
     }, {"X": "A+B+A", "Y": "A-B-A"}),
-    
+  
     # anche peano è uno spacefiller, ma si espande in un rettangolo con le stesse proporzioni tra i lati
     "peano": (90, "A+C+B-C-A", {
         "A": "A+C+B-C-A" + "C" + "B-C-A+C+B" + "C" + "A+C+B-C-A",
@@ -86,7 +87,8 @@ FRATTALI: dict[str, tuple[int, str, dict[str, str], dict[str, str]]] = {
 
 
 def espandi(stringa: str, regole: dict[str, str], n: int) -> str:
-    """Espande la stringa n volte in base alle regole, per generare
+    """
+    Espande la stringa n volte in base alle regole, per generare
     le istruzioni da stampare.
     Le regole possono avere chiavi multi-carattere: a ogni passo si
     cerca la chiave piÃ¹ lunga che matcha in posizione corrente.
@@ -109,14 +111,17 @@ def espandi(stringa: str, regole: dict[str, str], n: int) -> str:
 
 
 def sostituisci_finale(stringa: str, regole: dict[str, str]) -> str:
-    """Applica una sostituzione di simboli (una passata, senza ricorsione)."""
+    """
+    Applica una sostituzione di simboli (una passata, senza ricorsione).
+    """
     if not regole:
         return stringa
     return "".join(regole.get(c, c) for c in stringa)
 
 
 def disegna(stringa: str, angolo_gradi: float) -> list[tuple[float, float]]:
-    """Interpreta la stringa con una tartaruga e ritorna la lista dei punti (x, y).
+    """
+    Interpreta la stringa con una tartaruga e ritorna la lista dei punti (x, y).
     + gira a destra dell'angolo, - a sinistra, una lettera maiuscola
     disegna un segmento unitario nella direzione corrente.
     """
