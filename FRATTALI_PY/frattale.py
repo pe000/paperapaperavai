@@ -71,6 +71,13 @@ FRATTALI: dict[str, tuple[int, str, dict[str, str], dict[str, str]]] = {
         "Y": "-X-CY+C+YC-X-",
         "C": "C"
     }, {"X": "A+B+A", "Y": "A-B-A"}),
+
+    # variante diretta della fig. 6: regole multi-carattere su A+B+A / A-B-A
+    "hilbert_diretto": (90, "A-B-A", {
+        "A+B+A": "+A-B-A+CA+B+A-C-A+B+AC+A-B-A+",
+        "A-B-A": "-A+B+A-CA-B-A+C+A-B-AC-A+B+A-",
+        "C": "C"
+    }, {}),
   
     # anche peano Ã¨ uno spacefiller, ma si espande in un rettangolo con le stesse proporzioni tra i lati
     "peano": (90, "A+C+B-C-A", {
