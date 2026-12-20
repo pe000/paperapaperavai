@@ -31,7 +31,7 @@ import math
 # sostituzione_finale: dizionario applicato una sola volta dopo le N espansioni
 # (angolo, curva iniziale e regole)
 
-FRATTALI = {
+FRATTALI: dict[str, tuple[int, str, dict[str, str], dict[str, str]]] = {
     "koch": (60, "+A++A++A++A+", {"A": "A-A++A-A"}, {}),
 
     "koch_aperta": (60, "A", {"A": "A-A++A-A"}, {}),
@@ -80,16 +80,16 @@ FRATTALI = {
 }
 
 
-def espandi(stringa, regole, n):
-    """Espande la stringa n volte in base alle regole, per generare 
+def espandi(stringa: str, regole: dict[str, str], n: int) -> str:
+    """Espande la stringa n volte in base alle regole, per generare
     le istruzioni da stampare.
     Le regole possono avere chiavi multi-carattere: a ogni passo si
     cerca la chiave più lunga che matcha in posizione corrente.
     """
-    chiavi = sorted(regole.keys(), key=len, reverse=True)
+    chiavi: list[str] = sorted(regole.keys(), key=len, reverse=True)
     for _ in range(n):
-        nuova = []
-        i = 0
+        nuova: list[str] = []
+        i: int = 0
         while i < len(stringa):
             for k in chiavi:
                 if stringa.startswith(k, i):
@@ -103,23 +103,24 @@ def espandi(stringa, regole, n):
     return stringa
 
 
-def sostituisci_finale(stringa, regole):
+def sostituisci_finale(stringa: str, regole: dict[str, str]) -> str:
     """Applica una sostituzione di simboli (una passata, senza ricorsione)."""
     if not regole:
         return stringa
     return "".join(regole.get(c, c) for c in stringa)
 
 
-def disegna(stringa, angolo_gradi):
+def disegna(stringa: str, angolo_gradi: float) -> list[tuple[float, float]]:
     """Interpreta la stringa con una tartaruga e ritorna la lista dei punti (x, y).
     + gira a destra dell'angolo, - a sinistra, una lettera maiuscola
     disegna un segmento unitario nella direzione corrente.
     """
 
-    angolo = math.radians(angolo_gradi)
-    x, y = 0.0, 0.0
-    theta = 0.0
-    punti = [(x, y)]
+    angolo: float = math.radians(angolo_gradi)
+    x: float = 0.0
+    y: float = 0.0
+    theta: float = 0.0
+    punti: list[tuple[float, float]] = [(x, y)]
     for c in stringa:
         if c == '+':      # destra = orario: in cartesiane y-su theta diminuisce
             theta -= angolo
@@ -132,7 +133,7 @@ def disegna(stringa, angolo_gradi):
     return punti
 
 
-def stampa_istruzioni():
+def stampa_istruzioni() -> None:
     print("Uso: python frattale.py <nome_frattale> <N> <str|pnt> <file> [<str|pnt> <file> ...]")
     print("Frattali disponibili: " + ", ".join(sorted(FRATTALI)))
     print("  N = numero di iterazioni (N=0: curva iniziale)")
@@ -141,12 +142,12 @@ def stampa_istruzioni():
     print("  pnt <file> = punti della curva, uno per riga, coordinate x<TAB>y separate da tabulazione")
 
 
-def main():
+def main() -> None:
     if len(sys.argv) < 2:
         stampa_istruzioni()
         sys.exit(1)
 
-    nome = sys.argv[1]
+    nome: str = sys.argv[1]
     if nome not in FRATTALI:
         print("Errore: frattale sconosciuto:", nome)
         stampa_istruzioni()
@@ -155,9 +156,9 @@ def main():
     if len(sys.argv) < 3:
         stampa_istruzioni()
         sys.exit(1)
-    n_str = sys.argv[2]
+    n_str: str = sys.argv[2]
     try:
-        n = int(n_str)
+        n: int = int(n_str)
     except ValueError:
         print("Errore: N deve essere un intero, non:", n_str)
         sys.exit(1)
@@ -166,33 +167,37 @@ def main():
         sys.exit(1)
 
     # dopo <N>: una o piu' coppie <str|pnt> <file>
-    specifiche = sys.argv[3:]
+    specifiche: list[str] = sys.argv[3:]
     if len(specifiche) < 2 or len(specifiche) % 2 != 0:
         print("Errore: dopo <N> servono una o piu' coppie <str|pnt> <file>")
         stampa_istruzioni()
         sys.exit(1)
-    coppie = []
+    coppie: list[tuple[str, str]] = []
     for i in range(0, len(specifiche), 2):
-        spec, file_out = specifiche[i], specifiche[i + 1]
+        spec: str = specifiche[i]
+        file_out: str = specifiche[i + 1]
         if spec not in ("str", "pnt"):
             print("Errore: la specifica di output deve essere 'str' oppure 'pnt', non:", spec)
             stampa_istruzioni()
             sys.exit(1)
         coppie.append((spec, file_out))
 
-    angolo, assioma, regole, finale = FRATTALI[nome]
-    curva = espandi(assioma, regole, n)
+    angolo, assioma, regole, finale = FRATTALI[nome]  # int, str, dict[str, str], dict[str, str]
+    curva: str = espandi(assioma, regole, n)
     curva = sostituisci_finale(curva, finale)
 
     for spec, file_out in coppie:
         with open(file_out, "w") as f:
             if spec == "str":
-                f.write(f"{angolo}\n{curva}\n")
+                f.write(f"{angolo}
+{curva}
+")
                 print(f"Scritta stringa di {len(curva)} simboli (angolo {angolo} gradi) in {file_out}")
             else:
-                punti = disegna(curva, angolo)
+                punti: list[tuple[float, float]] = disegna(curva, angolo)
                 for x, y in punti:
-                    f.write(f"{x}\t{y}\n")
+                    f.write(f"{x}	{y}
+")
                 print(f"Scritti {len(punti)} punti in {file_out}")
 
 
