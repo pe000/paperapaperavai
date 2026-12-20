@@ -20,6 +20,31 @@ Nella versione semplificata:
 - **Assunzione mantenuta**: tavola "ben fatta" (niente controllo sui cicli infiniti), come
   richiesto dal testo.
 
+## Cosa fa ogni classe
+
+File **semplificati** (scritti da noi):
+
+- **`Casella.java`** â una casella della tavola: indice (0=partenza, 1..N, N+1=traguardo), `enum Tipo`
+  (PARTENZA, NORMALE, AVANTI, INDIETRO, RADDOPPIA, RITIRA, TRAGUARDO), argomento (per AVANTI/INDIETRO),
+  colore. La factory `creaDaParola(indice, parola, argomento)` costruisce la casella speciale dal file;
+  `effetto()` e `descrizione()` sono due `switch` sul tipo. Un tipo nuovo = una voce di enum + un caso di switch.
+- **`Giocatore.java`** â il giocatore: nome, colore del segnalino, `posizione` (indice casella corrente),
+  con getter e `setPosizione`.
+- **`GiocoOca.java`** â il **motore**: implementa `MotoreOca`. Il costruttore legge la tavola con `LeggiOca`
+  e riempe un `Casella[]` (normali di default, speciali dalla factory) piÃ¹ i due `Giocatore` in partenza.
+  Poi: `tiraDado()` (memorizza `ultimoDado`), `calcolaSpostamento(q)` (avanti/indietro con rimbalzo al
+  traguardo, restituisce uno `Spostamento`), `eseguiSpostamento(dest)`, `guardaCasella()`, `effettoCasella()`,
+  `fineTurno()`, `cambiaTurno()`, `fineGioco()`, `vincitore()`, piÃ¹ le query su caselle/giocatori/turno.
+
+File **della consegna, riusati senza modifiche** (salvo la riga in AnimazioneOca):
+
+- **`MotoreOca.java`** â interfaccia (il contratto col GUI): i metodi che il motore deve implementare.
+- **`ParoleChiave.java`** â interfaccia con le costanti stringa delle parole chiave del file (`CASELLE OCA`, `AVANTI`, â¦, `FINE`).
+- **`LeggiOca.java`** â legge e controlla il file della tavola, poi lo scorre: `numeroCaselle()`, `ancora()`, `quiIndice()`, `quiTipo()`, `quiArgomento()`, `avanti()`.
+- **`Spostamento.java`** â oggetto con tre int pubblici `avanti`, `indietro`, `arrivo` (una funzione Java non puÃ² tornare 3 valori).
+- **`TavolaOca.java`** â disegna la tavola di gioco nella finestra.
+- **`AnimazioneOca.java`** â GUI e `main`: gestisce i bottoni delle 4 fasi e chiama il motore; unica modifica: `gioco = new GiocoOca(nomeFile, nomeG1, nomeG2)`.
+
 ## Valutazione della complessitÃ  (notazione delle dispense)
 
 Input: N = numero di caselle della tavola, S = numero di caselle speciali lette da file.
