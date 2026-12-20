@@ -22,14 +22,14 @@ Dopo <N> sono ammesse una o piÃÂ¹ coppie <str|pnt> <file>.
 Convenzione dei segni: '+' ruota a destra (senso orario), '-' a sinistra,
 come nel testo. In coordinate cartesiane (y verso l'alto) il senso orario
 corrisponde a theta che diminuisce di ciclo in ciclo, quindi nel file pnt le curve 
-hanno la stessa orientazione dei dati delle figure del testo.
+hanno lo stesso orientamento dei dati delle figure del testo.
 """
 
 import sys
 import math
 
 # nome frattale -> (angolo in gradi, assioma, regole, sostituzione_finale)
-# regole: dizionario che puo' avere chiavi multi-carattere (match piÃÂ¹ lungo)
+# regole: dizionario che puo' avere chiavi multi-carattere
 # sostituzione_finale: dizionario applicato una sola volta dopo le N espansioni
 # (angolo, curva iniziale e regole)
 
@@ -93,7 +93,7 @@ def espandi(stringa: str, regole: dict[str, str], n: int) -> str:
     Espande la stringa n volte in base alle regole, per generare
     le istruzioni da stampare.
     Le regole possono avere chiavi multi-carattere: a ogni passo si
-    cerca la chiave piÃÂ¹ lunga uguale in posizione corrente.
+    cerca la chiave più lunga uguale in posizione corrente.
     """
     chiavi: list[str] = sorted(regole.keys(), key=len, reverse=True)
     for _ in range(n):
@@ -114,7 +114,7 @@ def espandi(stringa: str, regole: dict[str, str], n: int) -> str:
 
 def sostituisci_finale(stringa: str, regole: dict[str, str]) -> str:
     """
-    Applica una sostituzione di simboli (una passata, senza ricorsione).
+    Applica una sostituzione di simboli non terminali (una passata, senza ricorsione).
     """
     if not regole:
         return stringa
@@ -176,7 +176,7 @@ def main() -> None:
         print("Errore: N deve essere non negativo")
         sys.exit(1)
 
-    # dopo <N>: una o piu' coppie <str|pnt> <file>
+    # dopo <N>: una o più coppie <str|pnt> <file>
     specifiche: list[str] = sys.argv[3:]
     if len(specifiche) < 2 or len(specifiche) % 2 != 0:
         print("Errore: dopo <N> servono una o piu' coppie <str|pnt> <file>")
