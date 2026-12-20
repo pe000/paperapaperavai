@@ -12,7 +12,7 @@ La scelta dell'iterazione presenta un vantaggio computazionale: a ogni passo la 
 
 ### Architettura a due fasi
 
-Il programma separa espansione (`espandi`, stringa â stringa) e interpretazione (`disegna`, stringa â punti). Ã la stessa pipe della consegna: la fase `str` scrive la stringa su file, la fase `pnt` ne fa il plot con `plot_curve.py`. Le regole con chiavi multi-carattere (`X` in albero, `X`/`Y` in Hilbert) sono gestite cercando a ogni passo la chiave piÃ¹ lunga â quello che potremmo chiamare un sintagma valido nel linguaggio dei frattali:
+Il programma separa espansione (`espandi`, stringa â stringa) e interpretazione (`disegna`, stringa â punti). Ã la stessa pipe della consegna: la fase `str` scrive la stringa su file, la fase `pnt` ne fa il plot con `plot_curve.py`. Le regole con chiavi multi-carattere (`X` in broccolo, `X`/`Y` in hilbert) sono gestite cercando a ogni passo la chiave piÃ¹ lunga â quello che potremmo chiamare un sintagma valido nel linguaggio dei frattali:
 
 ```python
 sorted(..., key=len, reverse=True)
@@ -26,7 +26,7 @@ La sostituzione finale (`X â A--A` ecc.) Ã¨ una sola passata (`sostituisc
 - **Dizionario `FRATTALI` come tabella dati**: `(angolo, assioma, regole, finale)`; aggiungere un frattale Ã¨ una riga, non codice.
 - **Convenzione dei segni**: `+` = orario = Î¸ che diminuisce in cartesiane (y verso l'alto), scelta per far combaciare i `.pnt` con le figure del testo (Peano scende verso y negative, snowflake con gobbe verso l'esterno).
 - **Annotazioni di tipo** (`var: tipo`, `def f(...) -> tipo`) su funzioni e variabili: sono solo metadati, verificate con `py_compile` e output `.pnt` byte-identici prima/dopo.
-- **Solo i 7 frattali delle figure della consegna** (fig. 2â8: koch, drago, albero + variante albero_aperto, gosper, sierpinski, hilbert + variante hilbert_diretto, peano), con la sintassi degli assiomi esattamente come nelle immagini.
+- **Solo i 7 frattali delle figure della consegna** (fig. 2â8: koch, drago, broccolo + variante broccolo_aperto, gosper, sierpinski, hilbert + variante hilbert_diretto, peano), con la sintassi degli assiomi esattamente come nelle immagini.
 - **Verifica**: tutti i frattali plottati solo con `plot_curve.py` (identico all'allegato) e confrontati pannello per pannello con le fig. 2â8 della dispensa.
 
 ### Valutazione della complessitÃ 

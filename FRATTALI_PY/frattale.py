@@ -42,16 +42,15 @@ FRATTALI: dict[str, tuple[int, str, dict[str, str], dict[str, str]]] = {
         "C": "C"
     }, {}),
 
-    # versione "lunga" del testo: assioma XXXX = A--AA--AA--AA--A (quadrato,
+    # versione "lunga" del testo (broccolo chiuso): assioma XXXX = A--AA--AA--AA--A (quadrato,
     # figura 4); la curva risulta chiusa (frattale chiuso)
-    # BROCCOLO
-    "albero": (45, "XXXX", {
+    "broccolo": (45, "XXXX", {
         "X": "+BXXB+",
         "B": "BB"
     }, {"X": "A--A"}),
 
-    # variante "corta" della fig. 4: assioma X (forma classica dell'albero, curva aperta)
-    "albero_aperto": (45, "X", {
+    # variante "corta" della fig. 4: assioma X (broccolo aperto)
+    "broccolo_aperto": (45, "X", {
         "X": "+BXXB+",
         "B": "BB"
     }, {"X": "A--A"}),
