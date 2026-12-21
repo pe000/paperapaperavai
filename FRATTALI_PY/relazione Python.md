@@ -86,3 +86,26 @@ standard, che isolano il codice dal rumore del sistema operativo:
 - **`cProfile`** su `espandi(koch, N=5)`: `espandi` chiamata **esattamente 1 volta**
   (ncalls=1); operazioni interne (`startswith`/`append`/`len`) â 4565 chiamate, proporzionali
   a Î£ Láµ¢ = Î(L_N); `join` chiamata 5 volte (una per passata) â conferma T(N) = Î(L_N).
+
+### 7.1 cProfile su tutte le funzioni, per ogni frattale (N=4)
+
+Tempi propri (tottime, s) della pipeline `espandi â sostituisci_finale â disegna`:
+
+| frattale | L_N | espandi | sostituisci_finale | disegna | punti |
+|---|---:|---:|---:|---:|---:|
+| koch | 2392 | 0.0010 | 0.0000 | 0.0010 | 1025 |
+| drago | 125 | 0.0000 | 0.0000 | 0.0000 | 64 |
+| broccolo | 632 | 0.0010 | 0.0000 | 0.0000 | 385 |
+| gosper | 5601 | 0.0010 | 0.0000 | 0.0030 | 2402 |
+| sierpinski | 405 | 0.0000 | 0.0000 | 0.0000 | 244 |
+| hilbert | 2045 | 0.0010 | 0.0000 | 0.0010 | 1024 |
+| peano | 68889 | 0.0150 | 0.0000 | 0.0530 | 39366 |
+
+Ogni funzione scala con L_N (peano domina, come previsto da Î(L_N)); `sostituisci_finale` Ã¨
+trascurabile (una passata, e vuota per chi non ha finale).
+
+### 7.2 timeit sui costi relativi delle operazioni atomiche (1M ripetizioni)
+
+`dict.get(c,c)` 0,076 s < `if c in regole` 0,095 s; `list.append` 0,053 s; `startswith` 0,081 s;
+la concatenazione `s += x` in ciclo Ã¨ **O(nÂ²)** (2000 caratteri: 0,004 s per 20 run, scala
+quadratica) â giustifica la scelta di accumulare con `list.append` + `"".join` in `espandi`.
