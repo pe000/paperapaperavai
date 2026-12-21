@@ -73,15 +73,7 @@ FRATTALI: dict[str, tuple[int, str, dict[str, str], dict[str, str]]] = {
         "C": "C"
     }, {"X": "A+B+A", "Y": "A-B-A"}),
 
-    # variante diretta della fig. 6: regole multi-carattere su A+B+A / A-B-A
-    "hilbert_diretto": (90, "A-B-A", {
-        "A+B+A": "+A-B-A+CA+B+A-C-A+B+AC+A-B-A+",
-        "A-B-A": "-A+B+A-CA-B-A+C+A-B-AC-A+B+A-",
-        "C": "C"
-    }, {}),
-  
-    # anche peano ÃÂ¨ uno spacefiller, ma si espande in un rettangolo con le stesse proporzioni tra i lati
-    "peano": (90, "A+C+B-C-A", {
+"peano": (90, "A+C+B-C-A", {
         "A": "A+C+B-C-A" + "C" + "B-C-A+C+B" + "C" + "A+C+B-C-A",
         "B": "B-C-A+C+B" + "C" + "A+C+B-C-A" + "C" + "B-C-A+C+B",
         "C": "C"
@@ -90,13 +82,10 @@ FRATTALI: dict[str, tuple[int, str, dict[str, str], dict[str, str]]] = {
 
 
 def espandi(stringa: str, regole: dict[str, str], n: int) -> str:
-    """Espande la stringa n volte applicando le regole in parallelo.
-    Le chiavi multi-carattere funzionano perche' nessuna e' prefisso di un'altra."""
-    if not regole:
-        return stringa
-    pattern = re.compile("|".join(map(re.escape, regole)))
+    """Espande la stringa n volte applicando le regole in parallelo
+    (una passata per iterazione; le chiavi sono da un carattere)."""
     for _ in range(n):
-        stringa = pattern.sub(lambda m: regole[m.group()], stringa)
+        stringa = "".join(regole.get(c, c) for c in stringa)
     return stringa
 
 
