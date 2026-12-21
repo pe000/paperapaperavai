@@ -17,7 +17,7 @@ Uso:
                    visualizzabile con plot_curve.py / gnuplot / PlotCurve.java
 
 Senza argomenti stampa le istruzioni.
-Dopo <N> sono ammesse una o piÃÂ¹ coppie <str|pnt> <file>.
+Dopo <N> sono ammesse una o piÃÂÃÂ¹ coppie <str|pnt> <file>.
 
 Convenzione dei segni: '+' ruota a destra (senso orario), '-' a sinistra,
 come nel testo. In coordinate cartesiane (y verso l'alto) il senso orario
@@ -27,6 +27,7 @@ hanno lo stesso orientamento dei dati delle figure del testo.
 
 import sys
 import math
+import re
 
 # nome frattale -> (angolo in gradi, assioma, regole, sostituzione_finale)
 # regole: dizionario che puo' avere chiavi multi-carattere
@@ -79,7 +80,7 @@ FRATTALI: dict[str, tuple[int, str, dict[str, str], dict[str, str]]] = {
         "C": "C"
     }, {}),
   
-    # anche peano Ã¨ uno spacefiller, ma si espande in un rettangolo con le stesse proporzioni tra i lati
+    # anche peano ÃÂ¨ uno spacefiller, ma si espande in un rettangolo con le stesse proporzioni tra i lati
     "peano": (90, "A+C+B-C-A", {
         "A": "A+C+B-C-A" + "C" + "B-C-A+C+B" + "C" + "A+C+B-C-A",
         "B": "B-C-A+C+B" + "C" + "A+C+B-C-A" + "C" + "B-C-A+C+B",
@@ -89,26 +90,14 @@ FRATTALI: dict[str, tuple[int, str, dict[str, str], dict[str, str]]] = {
 
 
 def espandi(stringa: str, regole: dict[str, str], n: int) -> str:
-    """
-    Espande la stringa n volte in base alle regole, per generare
-    le istruzioni da stampare.
-    Le regole possono avere chiavi multi-carattere: a ogni passo si
-    cerca la chiave più lunga uguale in posizione corrente.
-    """
-    chiavi: list[str] = sorted(regole.keys(), key=len, reverse=True)
+    """Espande la stringa n volte applicando le regole in parallelo.
+    Le chiavi multi-carattere hanno il match piu' lungo: la regex le
+    prova dalla piu' lunga alla piu' corta (longest-match-first)."""
+    if not regole:
+        return stringa
+    pattern = re.compile("|".join(sorted(map(re.escape, regole), key=len, reverse=True)))
     for _ in range(n):
-        nuova: list[str] = []
-        i: int = 0
-        while i < len(stringa):
-            for k in chiavi:
-                if stringa.startswith(k, i):
-                    nuova.append(regole[k])
-                    i += len(k)
-                    break
-            else:
-                nuova.append(stringa[i])  # nessun match: copia il carattere
-                i += 1
-        stringa = "".join(nuova)
+        stringa = pattern.sub(lambda m: regole[m.group()], stringa)
     return stringa
 
 
@@ -176,7 +165,7 @@ def main() -> None:
         print("Errore: N deve essere non negativo")
         sys.exit(1)
 
-    # dopo <N>: una o più coppie <str|pnt> <file>
+    # dopo <N>: una o piÃ¹ coppie <str|pnt> <file>
     specifiche: list[str] = sys.argv[3:]
     if len(specifiche) < 2 or len(specifiche) % 2 != 0:
         print("Errore: dopo <N> servono una o piu' coppie <str|pnt> <file>")
