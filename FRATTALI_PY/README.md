@@ -13,7 +13,7 @@ python3 frattale.py <nome_frattale> <N> <str|pnt> <file> [<str|pnt> <file> ...]
 - `str <file>`: scrive l'angolo di riferimento in gradi sulla prima riga e la stringa di simboli dopo N espansioni sulla seconda riga
 - `pnt <file>`: scrive i punti della curva (formato `x<TAB>y` per riga)
 
-Senza argomenti stampa le istruzioni. Dopo `N` sono ammesse una o piÃÂ¹ coppie `str`/`pnt` + file di output.
+Senza argomenti stampa le istruzioni. Dopo `N` sono ammessi 2 oppure 4 argomenti: una coppia `str`/`pnt` + file, oppure entrambe le specifiche `str` e `pnt` insieme.
 
 ## Visualizzare la curva
 

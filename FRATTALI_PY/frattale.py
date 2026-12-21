@@ -153,10 +153,10 @@ def main() -> None:
         print("Errore: N deve essere non negativo")
         sys.exit(1)
 
-    # dopo <N>: una o piÃ¹ coppie <str|pnt> <file>
+    # dopo <N>: 2 oppure 4 argomenti (una coppia <str|pnt> <file>, o str+pnt insieme)
     specifiche: list[str] = sys.argv[3:]
-    if len(specifiche) < 2 or len(specifiche) % 2 != 0:
-        print("Errore: dopo <N> servono una o piu' coppie <str|pnt> <file>")
+    if len(specifiche) not in (2, 4):
+        print("Errore: dopo <N> servono 2 oppure 4 argomenti (una coppia <str|pnt> <file>, oppure entrambe str e pnt insieme)")
         stampa_istruzioni()
         sys.exit(1)
     coppie: list[tuple[str, str]] = []
