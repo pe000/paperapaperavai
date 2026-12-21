@@ -91,11 +91,10 @@ FRATTALI: dict[str, tuple[int, str, dict[str, str], dict[str, str]]] = {
 
 def espandi(stringa: str, regole: dict[str, str], n: int) -> str:
     """Espande la stringa n volte applicando le regole in parallelo.
-    Le chiavi multi-carattere hanno il match piu' lungo: la regex le
-    prova dalla piu' lunga alla piu' corta (longest-match-first)."""
+    Le chiavi multi-carattere funzionano perche' nessuna e' prefisso di un'altra."""
     if not regole:
         return stringa
-    pattern = re.compile("|".join(sorted(map(re.escape, regole), key=len, reverse=True)))
+    pattern = re.compile("|".join(map(re.escape, regole)))
     for _ in range(n):
         stringa = pattern.sub(lambda m: regole[m.group()], stringa)
     return stringa
