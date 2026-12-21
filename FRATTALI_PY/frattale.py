@@ -17,7 +17,7 @@ Uso:
                    visualizzabile con plot_curve.py / gnuplot / PlotCurve.java
 
 Senza argomenti stampa le istruzioni.
-Dopo <N> sono ammesse una o piÃÂÃÂ¹ coppie <str|pnt> <file>.
+Dopo <N> sono ammessi 2 oppure 4 argomenti: una coppia <str|pnt> <file>, oppure str e pnt insieme.
 
 Convenzione dei segni: '+' ruota a destra (senso orario), '-' a sinistra,
 come nel testo. In coordinate cartesiane (y verso l'alto) il senso orario
